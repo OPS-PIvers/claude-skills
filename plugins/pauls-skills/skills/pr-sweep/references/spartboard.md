@@ -9,6 +9,7 @@ Repo `OPS-PIvers/SpartBoard`. Check this against `CLAUDE.md`, `docs/DEV_WORKFLOW
 - **Gating:** `promote` section 3. Teacher-visible changes sit behind an admin-level flag, an `admin` widget, or a `beta` list holding only Paul, and default off. Run that check per PR here.
 - **Outside authors:** Bailey's work targets `dev-bailey`. A Bailey PR into `dev-paul` stays open for Paul.
 - **Nightly fleet:** scheduled agents open PRs overnight (the Claude PR Review workflow skips their docs-only PRs). Their recurring findings are the main source of repeat offenders.
+- **Leftover findings:** fix an S finding in the PR it belongs to (or a follow-up fix PR in this sweep). File an `AGENT_BACKLOG.md` item only for M+ work or something that needs Paul; a minor with no user impact (never security) goes straight to that file's Known limits.
 - **Dev deploy:** a push to `dev-paul` runs `firebase-dev-deploy.yml` ("Deploy Dev Branches to spartboard-dev"). Hosting goes to https://spartboard-dev.web.app once it builds and type-checks; backend targets deploy only if they changed and every check passed. Find the run for the head SHA:
   ```bash
   gh run list --workflow firebase-dev-deploy.yml --branch dev-paul --limit 5 --json databaseId,headSha,status,conclusion

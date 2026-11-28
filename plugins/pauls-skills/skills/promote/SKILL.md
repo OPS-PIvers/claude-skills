@@ -82,6 +82,7 @@ All of these pass before you merge.
 - **Rules size.** `pnpm run check:rules-size` passes on `dev-paul`.
 - **Rules tests.** For every `firestore.rules` or `storage.rules` match the range adds or changes, `tests/rules/` covers both reads and writes: the allowed case and the denied cases (wrong user, student on teacher-only fields, writes after a session ends). Missing coverage is a `release fix:`. `pnpm run test:rules` passes.
 - **Live Tour Anchors** and **Release Widget Notes** checks are green on the release PR. For a changed widget that teachers won't notice, add a line to the PR body: `no-widget-note: <widget> <why>` (for example `no-widget-note: quiz internal refactor`), one per widget.
+- **Must reload.** Suggest marking the release "must reload" (it sets the minimum build so tabs on older builds reload at a safe moment) when the range has a cost or egress fix, a function or rules change that an already-open tab on the previous client would break, or a security fix in client code. Say which and why in the release PR body and ask Paul to confirm there; set the minimum build only after he does. How a release sets it is in SpartBoard's `docs/DEV_WORKFLOW.md` once the force-reload flag ships; until then, skip this check.
 - **Backfills.** Look for anything prod data needs before or after the deploy: new `scripts/backfill-*` or migration scripts, a field the new code or rules require on existing docs, a changed stored shape, a new composite index a query depends on, a renamed collection. List each with what it does and when it must run. **Ask Paul before running anything against prod data**, dry runs included, and run only what he names.
 - **CI** is green on the release PR head, and there is no merge conflict with `main`. No checks at all on the release PR means a conflict: GitHub runs none while it conflicts, and the PR Conflicts workflow labels it `merge-conflict`. Merge `origin/main` into the release branch, resolve, and push.
 
@@ -110,14 +111,14 @@ If none started within a few minutes (or it was skipped), dispatch it: `gh workf
 
 Record only the human steps in SpartBoard's root `PAUL_TODO.md`, as `PT-n` items with the next free IDs, in a docs-only PR into `dev-paul` titled `docs: release YYYY.MM.DD follow-ups (#<PR>)`. Follow that file's sections:
 
-- **Previews rows to save once on prod**: add each new `stage: 'preview'` flag or rollout switch, by its label, to the row list in "Save these Previews rows once on prod".
+- **Fail-closed preview flags only**: an ordinary `stage: 'preview'` flag needs no saved row (admins pass with no doc; teachers stay off either way), so don't file a "save once" item. Only a new flag with `failClosedForAdmins: true` gets a "You: turn on for admins" item, because it stays off for admins too until its row is turned on.
 - **Wording OKs**: each new release note or widget note, quoted, as a "You" item under "Wording to OK".
 - **Flags to open once Paul has tested on prod**: a row in the flags table: what to test, then the prompt an agent runs once it's Public (retire or graduate the gate, add the changelog entry).
 - **Prod steps Paul approved but hasn't run** (backfills, scripts): a "🤖 With an agent" item with the exact paste-ready prompt, saying when it needs the PC with the prod key. Secrets to create and console clicks are "You" items.
 
 In the same PR, run `pnpm changelog:collect` to fold the `changelog.d/` fragments into `public/changelog.json`. What teachers see doesn't change; it keeps the fragment folder small.
 
-Agent-only leftovers the release surfaced go in `AGENT_BACKLOG.md` as `AB-n` briefs in the same PR. If the repo isn't writable from this session, put the same list in the report.
+Fix S findings the release surfaced as `release fix:` PRs instead of filing them. Only M+ agent leftovers go in `AGENT_BACKLOG.md` as `AB-n` briefs in the same PR; a minor with no user impact (never security) goes straight to Known limits. If the repo isn't writable from this session, put the same list in the report.
 
 **Branches.** Delete the `release fix:` branches this promotion merged, if `/ship` didn't already. In SpartBoard a cloud session can't, so add each as a file in `docs/branch-cleanup/` in the follow-ups PR. Never delete `dev-paul` or `main`. If deletion is blocked, give Paul one line: `git push origin --delete <branch> [<branch> ...]`.
 
