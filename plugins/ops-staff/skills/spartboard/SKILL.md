@@ -63,14 +63,14 @@ If the tools for a request aren't in your list, or a tool says "not turned on fo
 
 ## Pictures from the chat
 
-When the teacher shares a picture and wants it in SpartBoard, put it there. Never say a picture can't be added from the chat. It can go on quiz and bank questions (`add_picture`), on either side of a flashcard (`term_picture`, `definition_picture`) and on Guided Learning slides (`slide_urls`, `add_slides`, `replace_slides`).
+A picture the teacher shares in the chat can go on quiz and bank questions (`add_picture`), on either side of a flashcard (`term_picture`, `definition_picture`) and on Guided Learning slides (`slide_urls`, `add_slides`, `replace_slides`). For these, put it there; never say it can't be done from the chat. Nothing else takes a picture here: answer choices, video activities, boards, Activity Walls, mini-apps, rubrics, live tours and PLC-shared items. Say so in one line for those.
 
 1. Call `start_picture_upload`. It returns `upload_url`, `upload_url_fallback`, a `ticket` and `page_url`.
 2. If you can run code and the picture is a file there (in claude.ai, look in `/mnt/user-data/uploads/`), post it as `how_to_send` says. Try `upload_url_fallback` if `upload_url` fails. Each reply holds the picture's ref, like `picture:abc`.
 3. If you can't run code, can't find the file, or both upload links fail, don't give up. Give the teacher `page_url` as a link and ask them to drop or paste the picture there. When they say it's done, call `list_uploaded_pictures` (with `show_pictures` when there are several) to get each ref.
-4. Put the ref in the field above when you create or update the item. Build the rest of the item while you wait, then add the picture with an update.
+4. Put the ref in the field above when you create or update the item. For a quiz or flashcard set, build the rest while you wait and add the picture with an update. A new Guided Learning set needs its slide refs first.
 
-`add_picture` adds one more picture each time, so send a ref once. Refs last 24 hours in the list and the ticket lasts 30 minutes; ask for a new ticket after that.
+Re-sending a ref already on a question adds nothing, but the same ref on another question adds a second copy. The connector can't take a picture off a quiz question; undo a wrong one with `restore_revision`. Refs last 24 hours in the list and the ticket lasts 30 minutes; ask for a new ticket after that.
 
 ## Limits you can't change (say so plainly if asked)
 
