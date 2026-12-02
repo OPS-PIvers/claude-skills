@@ -61,12 +61,23 @@ Boards and everything else work for every teacher with the connector; `get_board
 
 If the tools for a request aren't in your list, or a tool says "not turned on for this account yet", tell the teacher plainly that this isn't available for them yet and stop. Don't work around it with another tool.
 
+## Pictures from the chat
+
+A picture the teacher shares in the chat can go on quiz and bank questions (`add_picture`), on either side of a flashcard (`term_picture`, `definition_picture`) and on Guided Learning slides (`slide_urls`, `add_slides`, `replace_slides`). For these, put it there; never say it can't be done from the chat. Nothing else takes a picture here: answer choices, video activities, boards, Activity Walls, mini-apps, rubrics, live tours and PLC-shared items. Say so in one line for those.
+
+1. Call `start_picture_upload`. It returns `upload_url`, `upload_url_fallback`, a `ticket` and `page_url`.
+2. If you can run code and the picture is a file there (in claude.ai, look in `/mnt/user-data/uploads/`), post it as `how_to_send` says. Try `upload_url_fallback` if `upload_url` fails. Each reply holds the picture's ref, like `picture:abc`.
+3. If you can't run code, can't find the file, or both upload links fail, don't give up. Give the teacher `page_url` as a link and ask them to drop or paste the picture there. When they say it's done, call `list_uploaded_pictures` (with `show_pictures` when there are several) to get each ref.
+4. Put the ref in the field above when you create or update the item. For a quiz or flashcard set, build the rest while you wait and add the picture with an update. A new Guided Learning set needs its slide refs first.
+
+Re-sending a ref already on a question adds nothing, but the same ref on another question adds a second copy. The connector can't take a picture off a quiz question; undo a wrong one with `restore_revision`. Refs last 24 hours in the list and the ticket lasts 30 minutes; ask for a new ticket after that.
+
 ## Limits you can't change (say so plainly if asked)
 
 - **No delete, assign or share.** The teacher does those in SpartBoard. That includes boards: Claude never deletes one.
 - **PLC-shared and District library quizzes, banks and video activities are read-only here.** Edit them in SpartBoard.
 - **Results are class-level only.** They're hidden under 5 finishers, and there are no student names or answers.
-- **Plain text only** in what you write for quiz, bank, video and flashcard questions and cards, with no images, math or formatting. Pictures, passages, explanations and math the teacher already added in SpartBoard survive your edits (`references/quizzes.md`). Guided Learning takes slide images by public link; live tours upload step pictures (`references/live-tours.md`); nothing else uploads files.
+- **Plain text only** in what you write for quiz, bank, video and flashcard questions and cards, with no math or formatting. Pictures, passages, explanations and math the teacher already added in SpartBoard survive your edits (`references/quizzes.md`). Video activity questions can't take pictures.
 - **300 library changes a day** per teacher (new folders and meeting-notes drafts count). Boards have their own 500 calls a day. Both reset at midnight UTC; "Daily SpartBoard request limit reached" means stop until tomorrow.
 - **Quizzes, banks and video activities save to the teacher's Google Drive.** If a tool says Drive isn't connected, send them to the SpartBoard connect page to reconnect.
 

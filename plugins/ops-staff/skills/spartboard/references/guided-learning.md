@@ -6,7 +6,7 @@ If the tools say Guided Learning through Claude isn't turned on, tell the teache
 
 ## Slides come from links
 
-`create_guided_learning` takes `slide_urls`: 1 to 10 public `https` links to PNG, JPEG, GIF or WebP images (up to 8 MB each), in slide order. SpartBoard copies them in. You can't upload a picture the teacher attached in chat, and a Google Drive share page isn't an image link, so ask for direct image links if you don't have them. Slides can't be added, removed or swapped later; the teacher does that in the Guided Learning Studio.
+`create_guided_learning` takes `slide_urls`: 1 to 10 slides in order, each a `picture:` ref or a public `https` link to a PNG, JPEG, GIF or WebP image (up to 8 MB each). SpartBoard copies them in. A picture the teacher shared in the chat becomes a ref through `start_picture_upload` (see "Pictures from the chat" in `SKILL.md`). A Google Drive share page isn't an image link. `update_guided_learning` adds slides at the end with `add_slides` and swaps a slide's picture with `replace_slides`; slides can't be removed here.
 
 ## Plan
 

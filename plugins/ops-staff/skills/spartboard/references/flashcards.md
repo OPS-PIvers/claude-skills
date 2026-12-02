@@ -1,6 +1,6 @@
 # Flashcard sets
 
-Tools: `list_flashcard_sets`, `get_flashcard_set`, `create_flashcard_set`, `update_flashcard_set`. Each card has a `term` (up to 500 characters) and a `definition` (up to 1,000), both plain text with no images. A set holds 1–500 cards. Title up to 200 characters, `description` up to 1,000.
+Tools: `list_flashcard_sets`, `get_flashcard_set`, `create_flashcard_set`, `update_flashcard_set`. Each card has a `term` (up to 500 characters) and a `definition` (up to 1,000), both plain text. Either side can also show a picture: `term_picture` and `definition_picture` take a `picture:` ref (see "Pictures from the chat" in `SKILL.md`; up to 5 MB). `null` removes a picture, and leaving it out keeps it. A set holds 1–500 cards. Title up to 200 characters, `description` up to 1,000.
 
 **Every card needs a definition.** The connector can't save a term-only card. For a sight-word or term-only list, give the teacher the words one per line to paste into the set editor in SpartBoard instead.
 
@@ -44,7 +44,7 @@ On a Speak set, a changed term gets a new pronunciation lookup, and may land in 
 
 ## Not available here
 
-Term-only cards, images on cards, set-level learning targets, Check or Study results, and sharing or assigning. The teacher does these in SpartBoard.
+Term-only cards, set-level learning targets, Check or Study results, and sharing or assigning. The teacher does these in SpartBoard.
 
 ## Hand-back checks to name
 
