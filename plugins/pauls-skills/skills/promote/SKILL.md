@@ -1,6 +1,6 @@
 ---
 name: promote
-description: Promote SpartBoard's dev-paul to production. Opens the dev-paul into main release PR, holds other dev-paul merges, builds the change list and teacher release notes, checks every change is behind an admin flag or Beta list, reviews the range in slices with an adversarial pass, runs the pre-merge checks, merges it into main itself once it is green, watches the prod deploy and smoke test, and records follow-ups in PAUL_TODO.md. Paul only. Use for "open the promotion", "promote dev-paul", "cut a release", "start the release PR", "ship dev-paul to prod".
+description: Promote SpartBoard's dev-paul to production. Opens the dev-paul into main release PR, holds other dev-paul merges, builds the change list and teacher release notes, checks every change is behind an admin flag or Beta list, reviews the range in slices with an adversarial pass, runs the pre-merge checks, merges it into main itself once it is green, watches the prod deploy and smoke test, and records follow-ups on Paul's to-do. Paul only. Use for "open the promotion", "promote dev-paul", "cut a release", "start the release PR", "ship dev-paul to prod".
 ---
 
 # Promote
@@ -42,7 +42,7 @@ The body starts as the change list (section 2) and gains the flag table (section
 - A feature still behind an admin or beta flag gets **no `entries` item** yet; its What's New entry ships when the flag opens to everyone. It can get a widget note with `feature: '<flag id>'`, which waits until the teacher can use the flag.
 - A feature whose flag is already Public, or that this release graduates, gets its `entries` item now.
 - Run `pnpm changelog:draft` for placeholders, rewrite every line, then `/deslop --writing` on the fragment file.
-- Ship the notes as a `release fix:` PR into `dev-paul`. Every new note goes on `PAUL_TODO.md` for Paul's wording OK (section 7).
+- Ship the notes as a `release fix:` PR into `dev-paul`. Every new note goes on Paul's to-do for his wording OK (section 7).
 
 ## 3. Flag audit
 
@@ -109,18 +109,18 @@ If none started within a few minutes (or it was skipped), dispatch it: `gh workf
 
 ## 7. Afterwards
 
-Record only the human steps in SpartBoard's root `PAUL_TODO.md`, as `PT-n` items with the next free IDs, in a docs-only PR into `dev-paul` titled `docs: release YYYY.MM.DD follow-ups (#<PR>)`. Follow that file's sections:
+Record only the human steps as `PT-n` items on Paul's to-do, in a docs-only PR into `dev-paul` titled `docs: release YYYY.MM.DD follow-ups (#<PR>)`. Each item is its own file, `backlog/paul/<section>/PT-<n>-<a-few-words>.md`, with its ID from `pnpm backlog next PT` (run it again after each new file). Never write an item into the root `PAUL_TODO.md`: it holds only the instructions, and CI fails on an item there. Use these sections:
 
 - **Fail-closed preview flags only**: an ordinary `stage: 'preview'` flag needs no saved row (admins pass with no doc; teachers stay off either way), so don't file a "save once" item. Only a new flag with `failClosedForAdmins: true` gets a "You: turn on for admins" item, because it stays off for admins too until its row is turned on.
-- **Wording OKs**: each new release note or widget note, quoted, as a "You" item under "Wording to OK".
-- **Flags to open once Paul has tested on prod**: a row in the flags table: what to test, then the prompt an agent runs once it's Public (retire or graduate the gate, add the changelog entry).
-- **Prod steps Paul approved but hasn't run** (backfills, scripts): a "🤖 With an agent" item with the exact paste-ready prompt, saying when it needs the PC with the prod key. Secrets to create and console clicks are "You" items.
+- **Wording OKs**: each new release note or widget note, quoted, as a "You" item in `20-waiting-on-prod-test/`.
+- **Flags to open once Paul has tested on prod**: one table row per file in `23-flags-to-test-and-open/`: what to test, then the prompt an agent runs once it's Public (retire or graduate the gate, add the changelog entry).
+- **Prod steps Paul approved but hasn't run** (backfills, scripts): a "🤖 With an agent" item with the exact paste-ready prompt, saying when it needs the PC with the prod key, in `30-prod-steps/`. Secrets to create and console clicks are "You" items in `40-cloud-and-google-console/`.
 
 In the same PR, run `pnpm changelog:collect` to fold the `changelog.d/` fragments into `public/changelog.json`. What teachers see doesn't change; it keeps the fragment folder small.
 
-Fix S findings the release surfaced as `release fix:` PRs instead of filing them. Only M+ agent leftovers go in `AGENT_BACKLOG.md` as `AB-n` briefs in the same PR; a minor with no user impact (never security) goes straight to Known limits. If the repo isn't writable from this session, put the same list in the report.
+Fix S findings the release surfaced as `release fix:` PRs instead of filing them. Only M+ agent leftovers become `AB-n` briefs in the same PR, one file each under `backlog/agent/<section>/` with an ID from `pnpm backlog next AB`; a minor with no user impact (never security) goes straight to `backlog/agent/31-known-limits/`. If the repo isn't writable from this session, put the same list in the report.
 
-**Branches.** Delete the `release fix:` branches this promotion merged, if `/ship` didn't already. In SpartBoard a cloud session can't, so add each as a file in `docs/branch-cleanup/` in the follow-ups PR. Never delete `dev-paul` or `main`. If deletion is blocked, give Paul one line: `git push origin --delete <branch> [<branch> ...]`.
+**Branches.** GitHub deletes a branch when its PR merges, so there is nothing to delete or list. Never delete `dev-paul` or `main`.
 
 ## 8. Report
 
@@ -128,6 +128,6 @@ One short message:
 
 - PR number and link.
 - Deploy: passed or failed (with re-runs, if any). Smoke test: passed or failed.
-- What Paul needs to do: the new `PAUL_TODO.md` items by ID, in a line each, the follow-ups PR link, and the branch-delete command if needed.
+- What Paul needs to do: the new `PT-` items by ID, in a line each, and the follow-ups PR link.
 
 The hold on `dev-paul` merges is lifted.
