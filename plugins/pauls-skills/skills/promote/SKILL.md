@@ -35,6 +35,8 @@ The body starts as the change list (section 2) and gains the flag table (section
 
 **Change list.** Hand the range to a cheap model (an `Agent` with `model: haiku`): `git log --no-merges --format='%h %s%n%b' origin/main..origin/dev-paul` plus `git diff --stat`. Ask for plain bullets, one per change, grouped as New features, Changes, Fixes, Internal. No file paths, no PR numbers in the text. Check its bullets against the log yourself; a cheap model drops and invents items.
 
+**Quiz size raises.** If `tests/quizFileSize.baseline.ts` changed in the range (`git diff origin/main..origin/dev-paul -- tests/quizFileSize.baseline.ts`), list each raised limit under Internal with its file, the PR and the reason on the line above it. Lowered limits need no line.
+
 **Release notes** go in one new fragment file, `changelog.d/release-YYYY-MM-DD.json` (see `changelog.d/README.md`), never as an edit to `public/changelog.json`, and follow `docs/DEV_WORKFLOW.md` "How to write a release note" exactly (teacher's words, never name a flag, no "admin-only", no em dashes, colons or semicolons inside a sentence).
 
 - Write notes only for **new teacher-facing features**. No notes for fix-only items, internal work, or retired features.
