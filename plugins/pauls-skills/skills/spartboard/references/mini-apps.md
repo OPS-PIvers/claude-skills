@@ -1,6 +1,6 @@
 # Mini-apps
 
-Tools: `get_mini_app_spec`, `list_mini_apps`, `get_mini_app`, `create_mini_app`, `update_mini_app`, and `get_mini_app_results_summary` (only when mini-app results are on for the teacher; see `references/results.md`). A mini-app is one self-contained HTML file of up to 120k characters, with a title of up to 100, shown on the classroom board and on student devices in a sandboxed frame.
+Tools: `get_mini_app_spec`, `list_mini_apps`, `get_mini_app`, `create_mini_app`, `update_mini_app`, and `get_mini_app_results_summary` (only when mini-app results are on for the teacher; see `references/results.md`). A mini-app is one self-contained HTML file of up to 300k characters (the `create_mini_app` description states the current limit), with a title of up to 100, shown on the classroom board and on student devices in a sandboxed frame.
 
 **Call `get_mini_app_spec` before writing or changing an app's HTML.** It is the source of truth for this teacher; follow it over anything here. It returns:
 
@@ -32,7 +32,7 @@ A results app is refused ("Not saved. …") when it never calls `SpartBoard.subm
 
 ## Editing
 
-`get_mini_app` returns the HTML, and for a results app its `manifest` and `answer_key`, without the preview script. For anything more than a small fix, show the changed app as an artifact (with `preview_script` added back) and let the teacher try it. Then `update_mini_app` with the whole file. `manifest` and `answer_key` also replace the whole value when passed. An app over 120k characters comes back with `html: null` and can't be edited here; the teacher edits it in SpartBoard. Boards already showing the app pick up the change the next time it loads. Name the change in one line.
+`get_mini_app` returns the HTML, and for a results app its `manifest` and `answer_key`, without the preview script. For anything more than a small fix, show the changed app as an artifact (with `preview_script` added back) and let the teacher try it. Then `update_mini_app` with the whole file, or with `html_edits` (find-and-replace pairs, each matching the saved HTML exactly once) for a small change to a big app. `manifest` and `answer_key` also replace the whole value when passed. An app over 100k characters comes back in parts: the result has `html_part` and `html_parts`, so call `get_mini_app` again with `part` 2, 3 and so on and join them in order. To stay under the limit, leave out base64 images and embedded fonts, and build repeated parts from a data list in JS. Boards already showing the app pick up the change the next time it loads. Name the change in one line.
 
 ## Hand-back checks to name
 

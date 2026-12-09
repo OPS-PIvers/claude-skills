@@ -12,7 +12,7 @@
    artifact host adds its own), and the claude:viewport-fit-sides meta. Open that one through the artifact, not from
    disk. Build the plain file for disk, email and Drive.
 
-   It also says whether the page would fit a SpartBoard mini-app (120k characters, nothing loaded from outside). A
+   It also says whether the page would fit a SpartBoard mini-app (300k characters, nothing loaded from outside). A
    Three.js page never does; the line is there for the day a lighter renderer exists. */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -87,4 +87,4 @@ const meshBytes = Object.values(meshes).reduce((s, b) => s + b.length, 0);
 console.log(`${out}: ${(page.length / 1048576).toFixed(2)} MB (engine ${kb(engine.length)}, ${ids.length} meshes ${kb(meshBytes)}, scene ${kb(scene.length)})`);
 if (page.length > 16 * 1048576) console.log('  over 16 MB: too big to publish as an artifact; lower the triangle budget in the recipe');
 else if (page.length > 10 * 1048576) console.log('  over the 10 MB target; consider a lower triangle budget');
-console.log(`  SpartBoard mini-app: ${page.length <= 120000 ? 'fits' : 'does not fit'} (${page.length.toLocaleString()} of 120,000 characters)`);
+console.log(`  SpartBoard mini-app: ${page.length <= 300000 ? 'fits' : 'does not fit'} (${page.length.toLocaleString()} of 300,000 characters)`);
