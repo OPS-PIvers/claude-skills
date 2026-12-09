@@ -56,10 +56,10 @@ Ask only when the request truly could be either. Never write "students will…" 
 ## Saving to SpartBoard
 
 A built figure is one self-contained HTML file of roughly 60–80k characters, which fits a SpartBoard mini-app
-(limit 120k). After handing over the file, offer once: "Want it on SpartBoard as a mini-app?" On a yes, follow the
+(limit 300k). After handing over the file, offer once: "Want it on SpartBoard as a mini-app?" On a yes, follow the
 **spartboard** skill's mini-app flow: call `get_mini_app_spec` first and do what it says, show the figure as an
 artifact for the teacher to try, and save that exact HTML with `create_mini_app` when they say to. A figure doesn't
-collect results, so don't set `collects_results`. If the build is over 120k characters, build again with
+collect results, so don't set `collects_results`. If the build is over 300k characters, build again with
 `--strip-comments` (drops the scripts' comments and blank lines, about a fifth smaller); if it's still over, say so
 and leave it as a file.
 

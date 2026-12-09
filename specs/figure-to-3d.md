@@ -176,7 +176,7 @@ All scripts are Node (D23), using `@gltf-transform` for mesh work:
 |---|---|
 | `scripts/fetch-mesh.mjs` | search the sources, download, record license and credit in the manifest |
 | `scripts/prep-mesh.mjs` | centre, scale, decimate to budget, split or merge parts, compress |
-| `scripts/build.mjs` | inline Three.js, engine, scene and meshes into one HTML; report size and whether it would fit SpartBoard (120k characters, no outside scripts) |
+| `scripts/build.mjs` | inline Three.js, engine, scene and meshes into one HTML; report size and whether it would fit SpartBoard (300k characters, no outside scripts) |
 | `scripts/verify.mjs` | the self-check below |
 
 ## Verification (D26)
