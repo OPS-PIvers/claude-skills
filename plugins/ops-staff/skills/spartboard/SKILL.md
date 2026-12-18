@@ -94,6 +94,14 @@ Re-sending a ref already on a question adds nothing, but the same ref on another
 - **Be fair.** Use names and contexts from many backgrounds, avoid idioms and culture-bound references that aren't being taught, and don't use trick wording.
 - **Be accessible.** Keep one idea per item, write short stems, and don't make students depend on color or position.
 
+## Professional Learning modules
+
+Professional Learning Authors and Managers can draft staff learning modules and paths (`create_learning_module`, `create_learning_path`). A module's quiz or video activity Part points at an item from the library, so build that item first.
+
+- **No free response unless the author asks.** No one grades staff answers in a module. Use only questions that score themselves: multiple choice, choose all, fill in the blank, matching and ordering. Add a free response question only when the author asks for one.
+- **Say it in the plan.** List the question types in the plan line, with no free response in the mix.
+- **Drafts only.** The author publishes and assigns the module in SpartBoard.
+
 ## Which file to read
 
 | Making or editing | Read |
