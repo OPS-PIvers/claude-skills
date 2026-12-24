@@ -129,7 +129,7 @@ Need a curve that isn't here? Take it from [easing.dev](https://easing.dev/) or 
 | Modals, drawers | 200–500ms |
 | Marketing / explanatory | Can be longer |
 
-**UI animations stay under 300ms.** A 180ms dropdown feels more responsive than a 400ms one.
+**UI animations stay under 300ms, except modals and drawers, which can take up to 500ms.** A 180ms dropdown feels more responsive than a 400ms one.
 
 **Reach for a spring instead** when the motion is drag with momentum, an element that should feel alive, a gesture the user can interrupt or reverse, or decorative mouse-tracking:
 
@@ -183,7 +183,7 @@ Self-check before you finish. Each of these is an automatic block in `review-ani
 | `ease-in` on a UI element | `ease-out` or a strong custom curve |
 | Built-in `ease-out` on a deliberate animation | `cubic-bezier(0.23, 1, 0.32, 1)` |
 | Animation on a keyboard shortcut or 100+/day action | No animation |
-| UI duration over 300ms with no reason | 150–250ms |
+| UI duration over 300ms (modals and drawers: over 500ms) with no reason | The range in the duration table |
 | `transform-origin: center` on a trigger-anchored popover | `var(--transform-origin)` (modals exempt) |
 | Keyframes on toasts, toggles, rapidly-triggered elements | CSS transitions |
 | Animating `width`/`height`/`margin`/`padding`/`top`/`left` | `transform` / `opacity` |
