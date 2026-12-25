@@ -55,8 +55,6 @@ Run it by hand on every skill with `sh scripts/check-skill-descriptions.sh`.
 
 `grill-with-docs` and `domain-modeling` are adapted from [Matt Pocock's skills](https://github.com/mattpocock/skills/tree/main/skills/engineering), under the MIT License ([licenses/mattpocock-skills-MIT.txt](licenses/mattpocock-skills-MIT.txt)).
 
-`deslop-ui` is copied unchanged from [gwevans/skills](https://github.com/gwevans/skills) by Grant Evans.
-
 `ops-figures` is adapted from [Colorfigures](https://april-zhu.com/colorfigures) by April Zhu (built on ISO-GLOW and iso-figure by Tolga Cohce), under the MIT License (`plugins/pauls-skills/skills/ops-figures/LICENSE`).
 
 `figure-to-3d` bundles [three.js](https://threejs.org) (MIT) into every page it builds; its meshes carry their own licenses (`mesh-library/manifest.json`), and the heart is from BodyParts3D (© The Database Center for Life Science, CC BY 4.0).
