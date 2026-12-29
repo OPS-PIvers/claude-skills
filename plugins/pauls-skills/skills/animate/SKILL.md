@@ -19,7 +19,7 @@ Do not provide any other information until the user asks a question.
 | --- | --- |
 | Build or change an animation | Follow this file |
 | "What could be animated here?" | Follow [FIND.md](FIND.md). Read-only. |
-| Audit a codebase's motion and plan fixes | Follow [IMPROVE.md](IMPROVE.md), with [AUDIT.md](AUDIT.md) and [PLAN-TEMPLATE.md](PLAN-TEMPLATE.md). Read-only. |
+| Audit a codebase's motion and plan fixes | Follow [IMPROVE.md](IMPROVE.md), with [AUDIT.md](AUDIT.md) and [PLAN-TEMPLATE.md](PLAN-TEMPLATE.md). Writes plans, not source code. |
 | Review motion code or a diff | Follow [REVIEW.md](REVIEW.md), with [STANDARDS.md](STANDARDS.md) |
 
 The rest of this file is the build mode.
