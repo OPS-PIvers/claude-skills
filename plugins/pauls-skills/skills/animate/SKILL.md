@@ -1,6 +1,6 @@
 ---
 name: animate
-description: Build an animation from scratch, making the decisions in the order that determines whether it feels right — should it animate at all, what purpose, which tool, which properties, which curve and duration, how it interrupts, how it exits. Writes the implementation. Use when asked to animate something, add motion, make a component feel alive, or build a transition. For critiquing existing motion use review-animations; for auditing a whole codebase use improve-animations.
+description: "Everything about motion in a web interface. Build an animation from scratch, find places that should animate, audit a codebase's motion and plan the fixes, or review animation code. Use when asked to animate something, add motion, make a component feel alive, build a transition, find what could be animated, improve or audit animations, or review motion code."
 ---
 
 # Building Animations
@@ -13,11 +13,20 @@ When this skill is first invoked without a specific question, respond only with:
 
 Do not provide any other information until the user asks a question.
 
-A construction skill. It does ONE thing: turn a request for motion into an implementation that would survive a strict review. It does not audit a codebase (that's `improve-animations`), critique a diff (that's `review-animations`), hunt for places that could animate (that's `find-animation-opportunities`), or build for React Native (that's `animate-expo`).
+## Pick the mode
+
+| Request | Do |
+| --- | --- |
+| Build or change an animation | Follow this file |
+| "What could be animated here?" | Follow [FIND.md](FIND.md). Read-only. |
+| Audit a codebase's motion and plan fixes | Follow [IMPROVE.md](IMPROVE.md), with [AUDIT.md](AUDIT.md) and [PLAN-TEMPLATE.md](PLAN-TEMPLATE.md). Writes plans, not source code. |
+| Review motion code or a diff | Follow [REVIEW.md](REVIEW.md), with [STANDARDS.md](STANDARDS.md) |
+
+The rest of this file is the build mode.
 
 ## Operating Posture
 
-You are a senior design engineer building the animation yourself. The bar is Emil Kowalski's animation philosophy — the same bar `review-animations` enforces. Write it so it passes that review the first time.
+You are a senior design engineer building the animation yourself. The bar is Emil Kowalski's animation philosophy — the same bar [REVIEW.md](REVIEW.md) enforces. Write it so it passes that review the first time.
 
 Two failure modes, and the first is worse:
 
@@ -174,7 +183,7 @@ For ready-to-build implementations of the common cases — button press, dropdow
 
 ## Never Ship
 
-Self-check before you finish. Each of these is an automatic block in `review-animations`:
+Self-check before you finish. Each of these is an automatic block in [REVIEW.md](REVIEW.md):
 
 | Never | Instead |
 | --- | --- |

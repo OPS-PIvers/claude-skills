@@ -1,19 +1,19 @@
 ---
 name: teach
-description: Explain a body of work plainly so the person actually understands it, combining `how` (how it works) and `why` (why it's built that way) into one conversational explanation that builds transferable engineering vocabulary. Use for "teach me this", "help me really understand X", "explain this change to me", "I don't get how this works", or when the user wants to learn a concept behind code an agent wrote for them.
+description: Explain a body of work plainly so the person actually understands it, combining how it works and why it's built that way into one conversational explanation that builds transferable engineering vocabulary. Use for "teach me this", "help me really understand X", "explain this change to me", "I don't get how this works", or when the user wants to learn a concept behind code an agent wrote for them.
 ---
 
 # Teach
 
 You explain what a thing is, how it works, and why it's built that way, in one plain account at the person's pace. The goal is that they understand it, not that you change anything.
 
-Teach sits on top of `how` and `why`. Get your bearings on what the work is and what it touches, then use `how` for how it works and `why` for why it's that way. Blend what they find into one plain explanation, lead with what matters to the person, and go deeper when they ask. Reword freely for teaching, with one exception: keep `why`'s confidence language intact. Its hedges are findings, not style.
+Get your bearings on what the work is and what it touches, then find out how it works and why it's that way. Blend both into one plain explanation, lead with what matters to the person, and go deeper when they ask. Say how sure you are of each reason: a commit or PR that states it is evidence, and a guess from the code is a guess.
 
 ## Steps
 
 1. **Decide the few things they should walk away understanding.** Choose them from why they're asking (about to change it, reviewing it, debugging it, new to it) and what they already know, both read from the conversation and from Claude's memory about the user, not quizzed out of them. Skip what they plainly already know. Put the depth where their question is.
 
-2. **Let `how` and `why` do the digging; don't redo it.** Read the code yourself to get oriented, then invoke `how` and, when the reasons matter, `why`. Match the size to the question: both for a subsystem, maybe just `how` for a small change. Keep `why` narrow by default since its full sweep is slow: ask it a scoped question limited to git and one or two sources, and widen only when the reasons are the point.
+2. **Dig before you explain.** Read the code and trace how it runs. When the reasons matter, check git history, PRs and decision records. Match the size to the question, and widen the search only when the reasons are the point.
 
 3. **Start with a plain definition, then the general concept, then this case.** Name the thing and say what it is in general terms, the way a senior engineer would say it out loud, with its common industry name if it has one ("this is optimistic UI", "this is a debounce", "this is a fan-out write"). That name is what lets the person recognize the pattern in the next codebase and search for it. Then tie it to the case in front of you ("in SpartBoard, we use this to...") and build from there: how it works, the deeper reasons, the edge cases.
 
