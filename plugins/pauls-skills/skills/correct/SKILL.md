@@ -27,7 +27,7 @@ Group the mistakes into classes. A class counts once it has happened twice. Writ
 Work down this ladder and stop at the first rung that makes the mistake impossible or loud:
 
 1. **Eliminate it with architecture.** Give each piece of state one owner and each task one supported way. Hide internals so the wrong import fails. Replace hand-synced lists with one source of truth. Delete old ways and dead code an agent would copy.
-2. **Enforce it with types** so the bad state can't be written (see the `engineering-principles` skill, type discipline section).
+2. **Enforce it with types** so the bad state can't be written.
 3. **Fail it with a lint or CI check** whose error message names the file, type, or function to use instead. If the bad pattern is already common, fail only when a change adds more.
 4. **Block it with a Claude Code hook** when the mistake is about agent behavior, not code shape: editing a generated file, running a destructive command, skipping a step. A `PreToolUse` hook in `.claude/settings.json` that exits non-zero with a message naming the right action stops it before it happens. Use the `update-config` skill to wire it.
 5. **Test the behavior.** Fix or delete any test that would still pass if every function it calls returned nothing.

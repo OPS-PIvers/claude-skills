@@ -36,7 +36,7 @@ Spawn one `general-purpose` agent with `references/synthesizer.md`, each reviewe
 
 ## 4. Structural check
 
-Move any Accepted item that a lint rule, type, hook, or script would enforce more reliably to Backlog. Prose is for judgment calls; mechanisms are for rules (see the "Encode lessons in structure" section of `engineering-principles`).
+Move any Accepted item that a lint rule, type, hook, or script would enforce more reliably to Backlog. Prose is for judgment calls; mechanisms are for rules.
 
 ## 5. Apply, after approval
 
